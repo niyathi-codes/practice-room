@@ -11,7 +11,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:watch": "ng test",
-    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.spec.json --noEmit"
+    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.spec.json --noEmit",
+    "e2e": "playwright test",
+    "storybook": "ng run practice-room:storybook",
+    "build-storybook": "ng run practice-room:build-storybook"
   },
   "private": true,
   "packageManager": "npm@10.9.9",
@@ -41,10 +44,16 @@
     "tslib": "^2.3.0"
   },
   "devDependencies": {
+    "@angular-devkit/build-angular": "^22.3.1",
     "@angular/build": "^22.3.1",
     "@angular/cli": "^22.3.1",
     "@angular/compiler-cli": "^22.3.0",
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@storybook/addon-a11y": "^11.0.6",
+    "@storybook/addon-docs": "^11.0.6",
+    "@storybook/angular": "^11.0.6",
     "@tailwindcss/postcss": "^4.1.12",
     "angular-eslint": "^22.8.0",
     "eslint": "^10.17.0",
@@ -52,6 +61,7 @@
     "jsdom": "^31.0.0",
     "postcss": "^8.5.3",
     "prettier": "^3.8.1",
+    "storybook": "^11.0.6",
     "tailwindcss": "^4.1.12",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.76.0",
