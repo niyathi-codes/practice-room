@@ -1,0 +1,37 @@
+<a
+  href="#main"
+  class="sr-only rounded-xl bg-surface px-4 py-2 font-semibold focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
+>
+  Skip to content
+</a>
+
+<header class="border-b border-line bg-surface/80 backdrop-blur">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a routerLink="/" class="flex items-center gap-2.5 rounded-xl">
+      <app-logo />
+      <span class="font-display text-xl font-semibold text-rose">Practice Room</span>
+    </a>
+
+    <nav aria-label="Main">
+      <ul class="flex items-center gap-1">
+        @for (link of links; track link.path) {
+          <li>
+            <a
+              [routerLink]="link.path"
+              routerLinkActive="bg-blush-100 text-rose"
+              [routerLinkActiveOptions]="{ exact: link.exact }"
+              ariaCurrentWhenActive="page"
+              class="inline-flex min-h-11 items-center rounded-full px-4 font-semibold text-ink-muted hover:bg-blush-50 hover:text-ink"
+            >
+              {{ link.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" class="outline-none">
+  <router-outlet />
+</main>

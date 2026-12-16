@@ -1,3 +1,99 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+@import '@fontsource-variable/fredoka';
+@import '@fontsource-variable/nunito';
+@import '@fontsource-variable/jetbrains-mono';
+
+@theme {
+  --font-display: 'Fredoka Variable', ui-rounded, system-ui, sans-serif;
+  --font-sans: 'Nunito Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  /* Every text pair here passes WCAG AA; edge passes 3:1 for UI parts */
+  --color-petal: #fff4f7;
+  --color-surface: #ffffff;
+  --color-ink: #2d1b25;
+  --color-ink-muted: #6b4f5d;
+  --color-line: #f3d6e0;
+  --color-edge: #a87087;
+  --color-blush-50: #fff0f4;
+  --color-blush-100: #fde2ea;
+  --color-blush-200: #f9c6d5;
+  --color-rose: #b0245e;
+  --color-rose-dark: #8f1d4c;
+  --color-bubblegum: #e0558c;
+  --color-mint: #1f7a5c;
+  --color-mint-50: #e3f5ee;
+  --color-coral: #b3342b;
+  --color-coral-50: #fdecea;
+  --color-butter: #fff1c7;
+  --color-butter-ink: #7a5300;
+  --color-lilac-50: #f1ebff;
+  --color-lilac-ink: #5a3d9e;
+
+  --color-plum: #2a1a2e;
+  --color-plum-soft: #3a2640;
+  --color-plum-ink: #f6e9f0;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-petal);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background-color: var(--color-blush-200);
+  }
+
+  button:not(:disabled),
+  [role='button'],
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-rose);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Small set of shared component classes, so buttons look the same everywhere */
+@layer components {
+  .btn-primary {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full bg-rose px-5 font-bold text-white shadow-[0_4px_0_0_var(--color-rose-dark)] transition hover:bg-rose-dark active:translate-y-0.5 active:shadow-none disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full border-2 border-edge bg-surface px-5 font-bold text-ink transition hover:border-rose hover:text-rose disabled:opacity-60;
+  }
+  .file-tab {
+    @apply min-h-9 cursor-pointer rounded-full px-4 py-1.5 font-mono text-sm font-medium text-[#c9b4c2] hover:text-plum-ink aria-selected:bg-plum-soft aria-selected:text-plum-ink;
+  }
+  .panel-tab {
+    @apply -mb-px inline-flex min-h-10 cursor-pointer items-center border-b-[3px] border-transparent px-3 font-semibold text-ink-muted hover:text-ink aria-selected:border-rose aria-selected:text-rose;
+  }
+}
