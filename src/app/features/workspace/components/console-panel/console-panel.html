@@ -1,0 +1,27 @@
+<div class="flex items-center justify-between px-3 py-1.5">
+  <span class="text-sm text-[#a88fa0]"
+    >{{ logs().length }} {{ logs().length === 1 ? 'message' : 'messages' }}</span
+  >
+  <button
+    type="button"
+    class="min-h-9 rounded-full px-3 text-sm font-semibold text-plum-ink hover:bg-plum-soft"
+    (click)="clear.emit()"
+  >
+    Clear
+  </button>
+</div>
+<ol role="log" aria-label="Console output" class="flex-1 overflow-auto px-3 pb-3 font-mono text-sm">
+  @for (entry of logs(); track entry.id) {
+    <li
+      class="border-b border-white/5 py-1 break-words whitespace-pre-wrap"
+      [class]="levelClass[entry.level]"
+    >
+      @if (entry.level !== 'log') {
+        <span class="font-semibold">{{ entry.level }}:</span>
+      }
+      {{ entry.text }}
+    </li>
+  } @empty {
+    <li class="py-1 text-[#a88fa0]">console.log output shows up here.</li>
+  }
+</ol>
