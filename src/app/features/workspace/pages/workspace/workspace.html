@@ -64,6 +64,7 @@
       <!-- Brief -->
       <section
         aria-labelledby="brief-heading"
+        tabindex="0"
         class="min-h-0 overflow-auto rounded-3xl bg-surface p-5"
       >
         <h2 id="brief-heading" class="sr-only">Brief</h2>
@@ -77,10 +78,13 @@
       >
         <h2 id="code-heading" class="sr-only">Your code</h2>
         <div ngTabs class="flex min-h-0 flex-1 flex-col">
-          <div ngTabList [(selectedTab)]="activeFile" class="flex items-center gap-1 px-3 pt-3">
-            @for (file of files; track file.name) {
-              <div ngTab [value]="file.name" class="file-tab">{{ file.label }}</div>
-            }
+          <!-- Reset sits beside the tab list, not inside it: a tablist may only contain tabs -->
+          <div class="flex items-center gap-1 px-3 pt-3">
+            <div ngTabList [(selectedTab)]="activeFile" aria-label="Files" class="flex gap-1">
+              @for (file of files; track file.name) {
+                <div ngTab [value]="file.name" class="file-tab">{{ file.label }}</div>
+              }
+            </div>
             <button
               type="button"
               class="ml-auto min-h-9 rounded-full px-3 text-sm font-semibold text-code-ink hover:bg-code-bg-soft"

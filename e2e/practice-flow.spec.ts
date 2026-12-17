@@ -5,6 +5,7 @@ test('a full round: open, code, finish, see it in history', async ({ page }) => 
   await page.getByRole('link', { name: /Star rating/ }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Star rating' })).toBeVisible();
 
+  await page.getByRole('tab', { name: 'JS' }).click();
   await page.getByRole('textbox', { name: 'JS code' }).click();
   await page.keyboard.type('console.log("hello from the test")');
   await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();

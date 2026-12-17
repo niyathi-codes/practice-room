@@ -10,7 +10,13 @@
     Clear
   </button>
 </div>
-<ol role="log" aria-label="Console output" class="flex-1 overflow-auto px-3 pb-3 font-mono text-sm">
+<!-- Focusable so keyboard users can scroll long output -->
+<ol
+  role="log"
+  aria-label="Console output"
+  tabindex="0"
+  class="flex-1 overflow-auto px-3 pb-3 font-mono text-sm"
+>
   @for (entry of logs(); track entry.id) {
     <li
       class="border-b border-white/5 py-1 break-words whitespace-pre-wrap"
