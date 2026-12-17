@@ -3,6 +3,8 @@ import { Problem } from '../models/problem';
 export const modal: Problem = {
   slug: 'modal',
   title: 'Modal dialog',
+  emoji: '💬',
+  candy: 'peach',
   summary: 'A dialog built by hand, with proper focus handling.',
   difficulty: 'classic',
   minutes: 30,

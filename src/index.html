@@ -8,6 +8,16 @@
     <meta name="description" content="Timed machine-coding practice for frontend interviews." />
     <meta name="theme-color" content="#b0245e" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <!-- Apply the theme before the app loads, so there's no flash -->
+    <script>
+      try {
+        var saved = localStorage.getItem('practice-room:theme');
+        var dark =
+          saved === 'dark' ||
+          (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch {}
+    </script>
   </head>
   <body>
     <app-root></app-root>

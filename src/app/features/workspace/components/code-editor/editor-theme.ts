@@ -2,19 +2,20 @@ import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
 import { EditorView } from '@codemirror/view';
 import { tags } from '@lezer/highlight';
 
-// Plum background with pink-forward highlighting; every colour passes AA on the background
+// Reads the theme's CSS variables, so the editor follows Kawaii or Focus
+const v = (name: string) => `var(--color-code-${name})`;
 const colors = {
-  background: '#2a1a2e',
-  gutter: '#24162a',
-  text: '#f6e9f0',
-  muted: '#a88fa0',
-  selection: '#5a3550',
-  cursor: '#ff8fb8',
-  keyword: '#ff8fb8',
-  string: '#9be3c4',
-  number: '#ffc58f',
-  attribute: '#f9d27b',
-  function: '#c7b3ff',
+  background: v('bg'),
+  gutter: v('bg'),
+  text: v('ink'),
+  muted: v('muted'),
+  selection: v('selection'),
+  cursor: v('keyword'),
+  keyword: v('keyword'),
+  string: v('string'),
+  number: v('number'),
+  attribute: v('attribute'),
+  function: v('function'),
 };
 
 const view = EditorView.theme(
@@ -29,9 +30,9 @@ const view = EditorView.theme(
     '.cm-gutters': { backgroundColor: colors.gutter, color: colors.muted, border: 'none' },
     '.cm-activeLine': { backgroundColor: '#ffffff0a' },
     '.cm-activeLineGutter': { backgroundColor: '#ffffff0f', color: colors.text },
-    '.cm-matchingBracket': { backgroundColor: '#ff8fb833', outline: 'none' },
+    '.cm-matchingBracket': { backgroundColor: colors.selection, outline: 'none' },
     '&.cm-focused': { outline: 'none' },
-    '.cm-tooltip': { backgroundColor: '#3a2640', border: 'none', borderRadius: '10px' },
+    '.cm-tooltip': { backgroundColor: v('bg-soft'), border: 'none', borderRadius: '10px' },
     '.cm-tooltip-autocomplete > ul > li[aria-selected]': { backgroundColor: colors.selection },
   },
   { dark: true },
@@ -44,7 +45,7 @@ const highlight = HighlightStyle.define([
   { tag: [tags.attributeName, tags.propertyName], color: colors.attribute },
   { tag: [tags.function(tags.variableName), tags.className], color: colors.function },
   { tag: [tags.comment, tags.meta], color: colors.muted, fontStyle: 'italic' },
-  { tag: tags.invalid, color: '#ff9a8f' },
+  { tag: tags.invalid, color: v('error') },
 ]);
 
 export const editorTheme = [view, syntaxHighlighting(highlight)];

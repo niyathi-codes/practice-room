@@ -3,6 +3,8 @@ import { Problem } from '../models/problem';
 export const starRating: Problem = {
   slug: 'star-rating',
   title: 'Star rating',
+  emoji: '⭐',
+  candy: 'butter',
   summary: 'Five clickable stars with hover preview, like a product review widget.',
   difficulty: 'warm-up',
   minutes: 20,

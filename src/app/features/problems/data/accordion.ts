@@ -3,6 +3,8 @@ import { Problem } from '../models/problem';
 export const accordion: Problem = {
   slug: 'accordion',
   title: 'Accordion',
+  emoji: '🪗',
+  candy: 'lavender',
   summary: 'FAQ-style sections where only one is open at a time.',
   difficulty: 'warm-up',
   minutes: 20,

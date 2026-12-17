@@ -1,43 +1,147 @@
 @import 'tailwindcss';
 
+/*
+ * Colour tokens are named by role, not by colour, so light and dark can swap the
+ * values. Light is the default; dark overrides it below. Every text pair passes
+ * WCAG AA, and edges and the timer ring pass 3:1.
+ */
 @theme {
   --font-display: 'Fredoka Variable', ui-rounded, system-ui, sans-serif;
   --font-sans: 'Nunito Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
-  /* Every text pair here passes WCAG AA; edge passes 3:1 for UI parts */
-  --color-petal: #fff4f7;
+  --color-canvas: #f4f6ff;
   --color-surface: #ffffff;
-  --color-ink: #2d1b25;
-  --color-ink-muted: #6b4f5d;
-  --color-line: #f3d6e0;
-  --color-edge: #a87087;
-  --color-blush-50: #fff0f4;
-  --color-blush-100: #fde2ea;
-  --color-blush-200: #f9c6d5;
-  --color-rose: #b0245e;
-  --color-rose-dark: #8f1d4c;
-  --color-bubblegum: #e0558c;
-  --color-mint: #1f7a5c;
-  --color-mint-50: #e3f5ee;
-  --color-coral: #b3342b;
-  --color-coral-50: #fdecea;
-  --color-butter: #fff1c7;
-  --color-butter-ink: #7a5300;
-  --color-lilac-50: #f1ebff;
-  --color-lilac-ink: #5a3d9e;
+  --color-ink: #1e2240;
+  --color-ink-muted: #555b7a;
+  --color-line: #e1e5f6;
+  --color-edge: #7d84a8;
 
-  --color-plum: #2a1a2e;
-  --color-plum-soft: #3a2640;
-  --color-plum-ink: #f6e9f0;
+  --color-primary: #4338ca;
+  --color-primary-dark: #3730a3;
+  --color-on-primary: #ffffff;
+  --color-primary-50: #eef0ff;
+  --color-primary-100: #e0e4ff;
+  --color-primary-200: #c7cdfc;
+  --color-accent: #5b6ef0;
+
+  --color-success: #1f7a5c;
+  --color-success-50: #e3f5ee;
+  --color-danger: #b3342b;
+  --color-danger-50: #fdecea;
+
+  /* Candy colours for cards and badges, each with a readable ink */
+  --color-mint: #d9f3ea;
+  --color-mint-ink: #1d6b52;
+  --color-lavender: #e6e3fb;
+  --color-lavender-ink: #4b3a96;
+  --color-sky: #dcebfb;
+  --color-sky-ink: #1f5c8f;
+  --color-peach: #fde6d8;
+  --color-peach-ink: #97431a;
+  --color-butter: #fbf1cc;
+  --color-butter-ink: #6e5200;
+
+  /* Code editor and console */
+  --color-code-bg: #1b1f36;
+  --color-code-bg-soft: #2a2f4d;
+  --color-code-ink: #e8ebff;
+  --color-code-muted: #8f96b8;
+  --color-code-keyword: #9fb0ff;
+  --color-code-string: #8fe3c0;
+  --color-code-number: #ffc58f;
+  --color-code-attribute: #f5d580;
+  --color-code-function: #d7b8ff;
+  --color-code-warn: #f5d580;
+  --color-code-error: #ff9a8f;
+  --color-code-selection: #3a4170;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-confetti: confetti 1.6s cubic-bezier(0.2, 0.6, 0.4, 1) forwards;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-8px) rotate(8deg);
+    }
+  }
+
+  @keyframes confetti {
+    from {
+      transform: translate(0, 0) rotate(0deg);
+      opacity: 1;
+    }
+    to {
+      transform: translate(var(--dx), 70vh) rotate(var(--spin));
+      opacity: 0;
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+}
+
+/*
+ * Dark: a soft navy rather than near-black, slightly heavier text and brighter
+ * grey text. Light text on very dark backgrounds glows and thins out
+ * (halation), which contrast ratios alone don't capture.
+ */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-canvas: #181c31;
+  --color-surface: #20253f;
+  --color-ink: #eceeff;
+  --color-ink-muted: #bcc2df;
+  --color-line: #323859;
+  --color-edge: #7f86ad;
+
+  --color-primary: #a3abff;
+  --color-primary-dark: #838cf2;
+  --color-on-primary: #181c31;
+  --color-primary-50: #272d50;
+  --color-primary-100: #2f3660;
+  --color-primary-200: #3d4577;
+  --color-accent: #8f9eff;
+
+  --color-success: #7beabf;
+  --color-success-50: #163a31;
+  --color-danger: #fcabab;
+  --color-danger-50: #40222a;
+
+  --color-mint: #183c33;
+  --color-mint-ink: #86e3c3;
+  --color-lavender: #302a58;
+  --color-lavender-ink: #cbbdff;
+  --color-sky: #183650;
+  --color-sky-ink: #94cdff;
+  --color-peach: #432b1f;
+  --color-peach-ink: #ffbf9d;
+  --color-butter: #40361a;
+  --color-butter-ink: #f6db86;
+
+  --color-code-bg: #11152b;
+  --color-code-bg-soft: #252b4a;
+  --color-code-muted: #9aa1c4;
 }
 
 @layer base {
   html {
-    background-color: var(--color-petal);
+    font-size: 106.25%;
+    background-color: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+  }
+
+  /* Thin light strokes blur on dark backgrounds; a touch more weight and spacing helps */
+  :root[data-theme='dark'] body {
+    font-weight: 450;
+    letter-spacing: 0.005em;
   }
 
   h1,
@@ -49,7 +153,7 @@
   }
 
   ::selection {
-    background-color: var(--color-blush-200);
+    background-color: var(--color-primary-200);
   }
 
   button:not(:disabled),
@@ -64,7 +168,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-rose);
+    outline: 3px solid var(--color-primary);
     outline-offset: 2px;
     border-radius: 6px;
   }
@@ -82,15 +186,15 @@
 /* Small set of shared component classes, so buttons look the same everywhere */
 @layer components {
   .btn-primary {
-    @apply inline-flex min-h-11 items-center justify-center rounded-full bg-rose px-5 font-bold text-white shadow-[0_4px_0_0_var(--color-rose-dark)] transition hover:bg-rose-dark active:translate-y-0.5 active:shadow-none disabled:opacity-60;
+    @apply inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 font-bold text-on-primary shadow-[0_4px_0_0_var(--color-primary-dark)] transition hover:bg-primary-dark active:translate-y-0.5 active:shadow-none disabled:opacity-60;
   }
   .btn-secondary {
-    @apply inline-flex min-h-11 items-center justify-center rounded-full border-2 border-edge bg-surface px-5 font-bold text-ink transition hover:border-rose hover:text-rose disabled:opacity-60;
+    @apply inline-flex min-h-11 items-center justify-center rounded-full border-2 border-edge bg-surface px-5 font-bold text-ink transition hover:border-primary hover:text-primary disabled:opacity-60;
   }
   .file-tab {
-    @apply min-h-9 cursor-pointer rounded-full px-4 py-1.5 font-mono text-sm font-medium text-[#c9b4c2] hover:text-plum-ink aria-selected:bg-plum-soft aria-selected:text-plum-ink;
+    @apply min-h-9 cursor-pointer rounded-full px-4 py-1.5 font-mono text-sm font-medium text-code-muted hover:text-code-ink aria-selected:bg-code-bg-soft aria-selected:text-code-ink;
   }
   .panel-tab {
-    @apply -mb-px inline-flex min-h-10 cursor-pointer items-center border-b-[3px] border-transparent px-3 font-semibold text-ink-muted hover:text-ink aria-selected:border-rose aria-selected:text-rose;
+    @apply -mb-px inline-flex min-h-10 cursor-pointer items-center border-b-[3px] border-transparent px-3 font-semibold text-ink-muted hover:text-ink aria-selected:border-primary aria-selected:text-primary;
   }
 }

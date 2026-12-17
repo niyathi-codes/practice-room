@@ -1,3 +1,5 @@
+<app-confetti [burst]="celebrations()" />
+
 @if (problem(); as problem) {
   <div class="flex flex-col lg:h-[calc(100dvh-4.3rem)]">
     <!-- Toolbar -->
@@ -5,7 +7,7 @@
       class="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-line bg-surface px-4 py-3 sm:px-6"
     >
       <div class="min-w-0 flex-1">
-        <a routerLink="/" class="text-sm font-semibold text-ink-muted hover:text-rose"
+        <a routerLink="/" class="text-sm font-semibold text-ink-muted hover:text-primary"
           >← All problems</a
         >
         <div class="flex flex-wrap items-center gap-3">
@@ -47,10 +49,10 @@
     </div>
 
     @if (store.timerStatus() === 'finished') {
-      <div role="status" class="flex flex-wrap items-center gap-3 bg-blush-100 px-4 py-3 sm:px-6">
+      <div role="status" class="flex flex-wrap items-center gap-3 bg-primary-100 px-4 py-3 sm:px-6">
         <p class="font-semibold text-ink">{{ finishedSummary() }}. Saved to your history.</p>
         <button type="button" class="btn-secondary" (click)="store.tryAgain()">Try again</button>
-        <a routerLink="/history" class="font-semibold text-rose underline underline-offset-4"
+        <a routerLink="/history" class="font-semibold text-primary underline underline-offset-4"
           >See history</a
         >
       </div>
@@ -71,7 +73,7 @@
       <!-- Code -->
       <section
         aria-labelledby="code-heading"
-        class="flex min-h-[28rem] flex-col overflow-hidden rounded-3xl bg-plum"
+        class="flex min-h-[28rem] flex-col overflow-hidden rounded-3xl bg-code-bg"
       >
         <h2 id="code-heading" class="sr-only">Your code</h2>
         <div ngTabs class="flex min-h-0 flex-1 flex-col">
@@ -81,7 +83,7 @@
             }
             <button
               type="button"
-              class="ml-auto min-h-9 rounded-full px-3 text-sm font-semibold text-plum-ink hover:bg-plum-soft"
+              class="ml-auto min-h-9 rounded-full px-3 text-sm font-semibold text-code-ink hover:bg-code-bg-soft"
               (click)="resetCode()"
             >
               Reset code
@@ -105,10 +107,10 @@
             </div>
           }
         </div>
-        <p class="px-4 py-2 text-xs text-[#a88fa0]">
+        <p class="px-4 py-2 text-xs text-code-muted">
           Tab indents. Press Esc, then Tab, to leave the editor.
           @if (store.restoredDraft()) {
-            <span class="text-plum-ink">Picked up where you left off.</span>
+            <span class="text-code-ink">Picked up where you left off.</span>
           }
         </p>
       </section>
@@ -127,7 +129,7 @@
           />
           <button
             type="button"
-            class="absolute top-2 right-2 min-h-9 rounded-full bg-surface/90 px-3 text-sm font-semibold text-ink-muted shadow-sm hover:text-rose"
+            class="absolute top-2 right-2 min-h-9 rounded-full bg-surface/90 px-3 text-sm font-semibold text-ink-muted shadow-sm hover:text-primary"
             (click)="store.refreshPreview()"
           >
             Reload
@@ -144,7 +146,7 @@
             <div ngTab value="console" class="panel-tab">
               Console
               @if (store.logs().length) {
-                <span class="ml-1 rounded-full bg-blush-100 px-2 text-xs text-rose">{{
+                <span class="ml-1 rounded-full bg-primary-100 px-2 text-xs text-primary">{{
                   store.logs().length
                 }}</span>
               }
@@ -159,7 +161,7 @@
               />
             </ng-template>
           </div>
-          <div ngTabPanel value="console" class="min-h-0 flex-1 bg-plum inert:hidden">
+          <div ngTabPanel value="console" class="min-h-0 flex-1 bg-code-bg inert:hidden">
             <ng-template ngTabContent>
               <app-console-panel [logs]="store.logs()" (clear)="store.clearLogs()" />
             </ng-template>

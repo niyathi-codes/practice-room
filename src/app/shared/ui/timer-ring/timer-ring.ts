@@ -21,7 +21,7 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
           [attr.r]="radius"
           fill="none"
           stroke-width="6"
-          class="stroke-blush-100"
+          class="stroke-primary-100"
         />
         <circle
           cx="32"
@@ -31,7 +31,7 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
           stroke-width="6"
           stroke-linecap="round"
           class="transition-[stroke-dashoffset] duration-1000 ease-linear"
-          [class]="overtime() ? 'stroke-lilac-ink' : 'stroke-bubblegum'"
+          [class]="overtime() ? 'stroke-lavender-ink' : 'stroke-accent'"
           [attr.stroke-dasharray]="circumference"
           [attr.stroke-dashoffset]="offset()"
         />
@@ -39,7 +39,7 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
       <span
         aria-hidden="true"
         class="font-mono text-sm font-medium tabular-nums"
-        [class]="overtime() ? 'text-lilac-ink' : 'text-ink'"
+        [class]="overtime() ? 'text-lavender-ink' : 'text-ink'"
         >{{ overtime() ? '+' : '' }}{{ clock() }}</span
       >
     </div>

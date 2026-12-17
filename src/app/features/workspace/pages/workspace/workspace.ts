@@ -19,6 +19,7 @@ import { ProblemBrief } from '../../components/problem-brief/problem-brief';
 import { ProblemCatalog } from '@features/problems/services/problem-catalog';
 import { FileName, WorkspaceStore } from '../../store/workspace-store';
 
+import { Confetti } from '@shared/ui/confetti/confetti';
 import { DifficultyBadge } from '@shared/ui/difficulty-badge/difficulty-badge';
 import { TimerRing } from '@shared/ui/timer-ring/timer-ring';
 import { formatSpoken } from '@shared/utils/format-duration';
@@ -40,6 +41,7 @@ const FILES: { name: FileName; label: string; language: EditorLanguage }[] = [
     TabContent,
     ChecksPanel,
     CodeEditor,
+    Confetti,
     ConsolePanel,
     DifficultyBadge,
     PreviewFrame,
@@ -66,13 +68,23 @@ export class Workspace {
     const time = formatSpoken(this.store.totalMs());
     const results = this.store.results();
     const checks = results ? `${this.store.passedCount()} of ${results.length} checks passed` : '';
-    return [`Finished in ${time}`, checks].filter(Boolean).join(' · ');
+    return [`Finished in ${time}`, checks].filter(Boolean).join(', ');
   });
+
+  /** Goes up each time every check passes, which fires the confetti */
+  protected readonly celebrations = signal(0);
 
   constructor() {
     effect(() => {
       const problem = this.problem();
       if (problem) void this.store.open(problem);
+    });
+
+    effect(() => {
+      const results = this.store.results();
+      if (results?.length && results.every((r) => r.passed)) {
+        this.celebrations.update((n) => n + 1);
+      }
     });
   }
 

@@ -1,9 +1,11 @@
 <p class="text-ink-muted">{{ problem().summary }}</p>
 
 <h2 class="mt-6 text-lg text-ink">What to build</h2>
-<ol class="mt-2 list-decimal space-y-2 pl-5 marker:font-bold marker:text-rose">
+<ol class="mt-2 list-decimal space-y-2 pl-5 marker:font-bold marker:text-primary">
   @for (requirement of problem().requirements; track $index) {
-    <li>{{ requirement }}</li>
+    <!-- One line on purpose: line breaks here would add spaces around the code -->
+    <!-- prettier-ignore -->
+    <li>@for (piece of pieces(requirement); track $index) {@if ($index % 2) {<code class="rounded-md bg-primary-50 px-1.5 py-0.5 font-mono text-[0.9em] text-primary">{{ piece }}</code>} @else {{{ piece }}}}</li>
   }
 </ol>
 
@@ -11,9 +13,9 @@
 <p class="mt-1 text-sm text-ink-muted">Add these to your elements so the checks can find them.</p>
 <dl class="mt-3 space-y-2">
   @for (hook of problem().hooks; track hook.selector) {
-    <div class="rounded-2xl bg-blush-50 px-3 py-2">
+    <div class="rounded-2xl bg-primary-50 px-3 py-2">
       <dt>
-        <code class="font-mono text-sm break-all text-rose">{{ hook.selector }}</code>
+        <code class="font-mono text-sm break-all text-primary">{{ hook.selector }}</code>
       </dt>
       <dd class="text-sm text-ink-muted">{{ hook.description }}</dd>
     </div>

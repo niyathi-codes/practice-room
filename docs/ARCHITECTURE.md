@@ -70,6 +70,20 @@ Our own code where it's small and specific:
 - **Sandbox and check runner**: the core of the product
 - **Timer ring**
 
+## Themes
+
+Light and dark, chosen from a small theme button in the header that opens a
+native `popover` (Light / Dark / System). The popover closes with Esc or a click
+outside and returns focus to the button, with no library needed. "System"
+follows the OS setting live; a manual choice is remembered in `localStorage`.
+
+Colours are **semantic tokens** (`primary`, `on-primary`, `canvas`, `success`,
+`code-bg`…) defined in Tailwind's `@theme`. Dark overrides them on
+`:root[data-theme='dark']`, so components never mention a theme. The code
+editor reads the same variables. A tiny inline script in `index.html` applies the
+theme before Angular starts, so there's no flash. `color-scheme` is set too, so
+scrollbars and form controls match.
+
 ## The sandbox
 
 User code runs in an `<iframe sandbox="allow-scripts allow-forms allow-modals">`
@@ -110,7 +124,8 @@ ESLint (`simple-import-sort`) enforces this order, one blank line between groups
 Automated:
 
 - `@angular-eslint/template` accessibility rules on every template
-- **axe** in Playwright on every page (WCAG 2.0, 2.1 and 2.2, A and AA)
+- **axe** in Playwright on every page, in both light and dark (WCAG 2.0, 2.1 and
+  2.2, A and AA)
 - Storybook a11y add-on set to fail on violations
 
 Built in:
@@ -119,7 +134,10 @@ Built in:
 - `aria-current="page"` on the active nav link
 - Visible 3px focus ring everywhere
 - Targets at least 24px (most are 44px)
-- All colour pairs checked for contrast (text ≥ 4.5:1, UI parts ≥ 3:1)
+- All colour pairs checked for contrast (text ≥ 4.5:1, UI parts ≥ 3:1), then
+  measured on the rendered pages in both themes
+- Dark mode avoids near-black and uses slightly heavier text, because light
+  text on very dark backgrounds blurs (halation) even when the ratio passes
 - `prefers-reduced-motion` turns animation off
 - The timer uses `role="timer"` and speaks in whole minutes, so screen readers
   aren't flooded every second

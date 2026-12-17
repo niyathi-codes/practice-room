@@ -12,7 +12,7 @@
         >
           <div class="min-w-0 flex-1">
             <h2 class="text-xl">
-              <a [routerLink]="['/problems', attempt.slug]" class="hover:text-rose">{{
+              <a [routerLink]="['/problems', attempt.slug]" class="hover:text-primary">{{
                 attempt.title
               }}</a>
             </h2>
@@ -20,7 +20,9 @@
           </div>
           <p
             class="font-semibold"
-            [class]="attempt.durationMs <= attempt.timeLimitMs ? 'text-mint' : 'text-lilac-ink'"
+            [class]="
+              attempt.durationMs <= attempt.timeLimitMs ? 'text-success' : 'text-lavender-ink'
+            "
           >
             {{ spoken(attempt.durationMs) }}
             <span class="font-normal text-ink-muted">of {{ spoken(attempt.timeLimitMs) }}</span>
@@ -28,14 +30,16 @@
           <p
             class="rounded-full px-3 py-1 text-sm font-bold"
             [class]="
-              attempt.passed === attempt.total ? 'bg-mint-50 text-mint' : 'bg-coral-50 text-coral'
+              attempt.passed === attempt.total
+                ? 'bg-success-50 text-success'
+                : 'bg-danger-50 text-danger'
             "
           >
             {{ attempt.passed }} / {{ attempt.total }} checks
           </p>
           <button
             type="button"
-            class="min-h-11 rounded-full px-3 text-sm font-semibold text-ink-muted hover:bg-coral-50 hover:text-coral"
+            class="min-h-11 rounded-full px-3 text-sm font-semibold text-ink-muted hover:bg-danger-50 hover:text-danger"
             [attr.aria-label]="'Delete ' + attempt.title + ' attempt'"
             (click)="remove(attempt)"
           >
@@ -44,10 +48,12 @@
         </li>
       } @empty {
         <li
-          class="rounded-3xl border-2 border-dashed border-blush-200 p-10 text-center text-ink-muted"
+          class="rounded-3xl border-2 border-dashed border-primary-200 p-10 text-center text-ink-muted"
         >
           No finished rounds yet. Pick a problem and press "I'm done" when you finish.
-          <a routerLink="/" class="mt-4 block font-semibold text-rose underline underline-offset-4"
+          <a
+            routerLink="/"
+            class="mt-4 block font-semibold text-primary underline underline-offset-4"
             >See the problems</a
           >
         </li>

@@ -1,0 +1,60 @@
+<button
+  type="button"
+  popovertarget="theme-menu"
+  class="grid h-11 w-11 place-items-center rounded-full text-ink-muted [anchor-name:--theme-button] hover:bg-primary-50 hover:text-primary"
+  [attr.aria-label]="'Theme: ' + current().label"
+  title="Theme"
+>
+  <svg
+    viewBox="0 0 24 24"
+    class="h-5 w-5"
+    aria-hidden="true"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path [attr.d]="current().icon" />
+  </svg>
+</button>
+
+<div
+  id="theme-menu"
+  popover
+  class="inset-auto m-0 mt-2 w-44 rounded-2xl border-2 border-line bg-surface p-1.5 text-ink shadow-lg [position-anchor:--theme-button] [position-area:bottom_span-left]"
+>
+  <fieldset>
+    <legend class="px-2.5 pt-1 pb-1.5 text-sm font-bold text-ink-muted">Theme</legend>
+    @for (option of options; track option.value) {
+      <label
+        class="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl px-2.5 font-semibold hover:bg-primary-50 has-checked:text-primary has-focus-visible:outline-3 has-focus-visible:outline-primary"
+      >
+        <input
+          type="radio"
+          name="theme"
+          class="sr-only"
+          [value]="option.value"
+          [checked]="themes.preference() === option.value"
+          (change)="themes.preference.set(option.value)"
+        />
+        <svg
+          viewBox="0 0 24 24"
+          class="h-5 w-5"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path [attr.d]="option.icon" />
+        </svg>
+        <span class="flex-1">{{ option.label }}</span>
+        @if (themes.preference() === option.value) {
+          <span aria-hidden="true">✓</span>
+        }
+      </label>
+    }
+  </fieldset>
+</div>

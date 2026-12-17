@@ -3,6 +3,8 @@ import { Problem } from '../models/problem';
 export const todoList: Problem = {
   slug: 'todo-list',
   title: 'Todo list with filters',
+  emoji: '✅',
+  candy: 'mint',
   summary: 'Add, complete, delete and filter tasks, with a live count.',
   difficulty: 'classic',
   minutes: 40,

@@ -4,8 +4,8 @@ import { Difficulty } from '@features/problems/models/problem';
 
 const STYLES: Record<Difficulty, { label: string; classes: string }> = {
   'warm-up': { label: 'Warm-up', classes: 'bg-butter text-butter-ink' },
-  classic: { label: 'Classic', classes: 'bg-blush-100 text-rose' },
-  tricky: { label: 'Tricky', classes: 'bg-lilac-50 text-lilac-ink' },
+  classic: { label: 'Classic', classes: 'bg-primary-100 text-primary' },
+  tricky: { label: 'Tricky', classes: 'bg-lavender text-lavender-ink' },
 };
 
 @Component({

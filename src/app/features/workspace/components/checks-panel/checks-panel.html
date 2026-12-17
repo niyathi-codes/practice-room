@@ -1,4 +1,4 @@
-<p role="status" class="font-semibold" [class.text-mint]="results() && passed() === total()">
+<p role="status" class="font-semibold" [class.text-success]="results() && passed() === total()">
   {{ summary() }}
 </p>
 
@@ -7,16 +7,16 @@
     @for (result of list; track result.name) {
       <li
         class="flex gap-3 rounded-2xl px-3 py-2"
-        [class]="result.passed ? 'bg-mint-50' : 'bg-coral-50'"
+        [class]="result.passed ? 'bg-success-50' : 'bg-danger-50'"
       >
         <span
           aria-hidden="true"
-          class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full text-xs font-bold text-white"
-          [class]="result.passed ? 'bg-mint' : 'bg-coral'"
+          class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full text-xs font-bold text-surface"
+          [class]="result.passed ? 'bg-success' : 'bg-danger'"
           >{{ result.passed ? '✓' : '✕' }}</span
         >
         <div class="min-w-0">
-          <p class="font-semibold" [class]="result.passed ? 'text-mint' : 'text-coral'">
+          <p class="font-semibold" [class]="result.passed ? 'text-success' : 'text-danger'">
             <span class="sr-only">{{ result.passed ? 'Passed:' : 'Failed:' }}</span>
             {{ result.name }}
           </p>

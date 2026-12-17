@@ -41,9 +41,14 @@ export interface TestHook {
   description: string;
 }
 
+export type Candy = 'mint' | 'lavender' | 'sky' | 'peach' | 'butter';
+
 export interface Problem {
   slug: string;
   title: string;
+  /** Decorative, shown on cards */
+  emoji: string;
+  candy: Candy;
   summary: string;
   difficulty: Difficulty;
   minutes: number;

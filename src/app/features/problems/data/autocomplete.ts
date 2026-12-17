@@ -3,6 +3,8 @@ import { Problem } from '../models/problem';
 export const autocomplete: Problem = {
   slug: 'autocomplete',
   title: 'Autocomplete search',
+  emoji: '🔎',
+  candy: 'lavender',
   summary: 'Search-as-you-type with debouncing, keyboard selection and empty states.',
   difficulty: 'classic',
   minutes: 45,

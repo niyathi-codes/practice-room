@@ -3,6 +3,8 @@ import { Problem } from '../models/problem';
 export const tabs: Problem = {
   slug: 'tabs',
   title: 'Tabs',
+  emoji: '🗂️',
+  candy: 'sky',
   summary: 'Accessible tabs with arrow-key navigation.',
   difficulty: 'warm-up',
   minutes: 25,

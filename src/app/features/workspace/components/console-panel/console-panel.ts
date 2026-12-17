@@ -13,9 +13,9 @@ export class ConsolePanel {
   readonly clear = output();
 
   protected readonly levelClass: Record<ConsoleEntry['level'], string> = {
-    log: 'text-plum-ink',
-    info: 'text-plum-ink',
-    warn: 'text-[#f9d27b]',
-    error: 'text-[#ff9a8f]',
+    log: 'text-code-ink',
+    info: 'text-code-ink',
+    warn: 'text-code-warn',
+    error: 'text-code-error',
   };
 }

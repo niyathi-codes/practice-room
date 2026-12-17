@@ -8,7 +8,7 @@ const meta: Meta<ConsolePanel> = {
   parameters: { backgrounds: { disable: true } },
   render: (args) => ({
     props: args,
-    template: `<div class="h-64 rounded-3xl bg-plum"><app-console-panel [logs]="logs" /></div>`,
+    template: `<div class="h-64 rounded-3xl bg-code-bg"><app-console-panel [logs]="logs" /></div>`,
   }),
 };
 export default meta;

@@ -10,4 +10,9 @@ import { Problem } from '@features/problems/models/problem';
 })
 export class ProblemBrief {
   readonly problem = input.required<Problem>();
+
+  /** "Use `foo()` here" → odd pieces are code */
+  protected pieces(text: string): string[] {
+    return text.split('`');
+  }
 }
